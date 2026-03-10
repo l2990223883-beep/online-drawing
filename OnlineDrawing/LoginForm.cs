@@ -16,7 +16,8 @@ namespace OnlineDrawing
     {
         public static LoginForm loginForm;
         public UserAccount userAccount;
-        
+        public static string CurrentRoomPort = "1000"; // 默认给个1000
+
         public LoginForm()
         {
             InitializeComponent();
@@ -49,6 +50,22 @@ namespace OnlineDrawing
                 mainForm.Show();
                 this.Close();
             }
+
+            // 
+            if (!string.IsNullOrEmpty(roomPortTB.Text))
+            {
+                CurrentRoomPort = roomPortTB.Text;
+            }
+            else
+            {
+                CurrentRoomPort = "DefaultRoom"; // 如果没填，默认进公共房间
+            }
+
+            if (userAccount == null)
+            {
+                this.ShowErrorTip("账号或密码错误");
+            }
+
         }
 
         private void LoginForm_ButtonCancelClick(object sender, EventArgs e)

@@ -1,54 +1,50 @@
 ﻿using Microsoft.AspNetCore.SignalR.Client;
 using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace OnlineDrawing
 {
     public class ServerCommand
     {
         private static HubConnection connection;
+
         public static async Task<HubConnection> ServerConn()
         {
-            //建立连接
             connection = new HubConnectionBuilder()
-               .WithUrl("http://localhost:5066/drawhub")
-               .WithAutomaticReconnect()
-               .Build();
-
-            //短线重连
-            //connection.Closed += async (ex) =>
-            //{
-            //    await Task.Delay(1000);
-            //    await connection.StartAsync();
-            //};
-
-
-            //connection.On<DrawingInfo, DrawingInfo>("ServerMessage", (DrawingInfo) =>
-            //{
-            //    Console.WriteLine(DrawingInfo.EndPoint.ToString());
-            //    using(Graphics graphics = new Graphics())
-            //});
+                .WithUrl("http://localhost:5066/drawhub")
+                .WithAutomaticReconnect()
+                .Build();
 
             await connection.StartAsync();
-
             return connection;
         }
 
-        public static async void Drawing(DrawingInfo info)
+        // 加入房间
+        public static async void JoinRoom(string roomPort)
         {
-            await connection.SendAsync("ServerToClient", info);
+            if (connection.State == HubConnectionState.Connected)
+                await connection.SendAsync("JoinRoom", roomPort);
         }
 
-        public static async void History(DrawingInfo info)
+        // 传输绘画动作（带上房间号）
+        public static async void Drawing(string roomPort, DrawingInfo info)
         {
-            await connection.SendAsync("ServerToClient", info);
+            if (connection.State == HubConnectionState.Connected)
+                await connection.SendAsync("SendToRoom", roomPort, info);
         }
 
+        // 传输撤回指令
+        public static async void SendUndo(string roomPort)
+        {
+            if (connection.State == HubConnectionState.Connected)
+                await connection.SendAsync("SendUndoToRoom", roomPort);
+        }
 
+        // 传输清空指令
+        public static async void SendClear(string roomPort)
+        {
+            if (connection.State == HubConnectionState.Connected)
+                await connection.SendAsync("SendClearToRoom", roomPort);
+        }
     }
 }

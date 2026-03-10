@@ -44,6 +44,7 @@
             this.Text = "MainForm";
             this.TitleColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.ZoomScaleRect = new System.Drawing.Rectangle(26, 26, 800, 450);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.MainForm_FormClosed);
             this.ResumeLayout(false);
 
         }

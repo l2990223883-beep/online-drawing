@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.uiLabel1 = new Sunny.UI.UILabel();
+            this.roomPortTB = new Sunny.UI.UITextBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -54,12 +56,40 @@
             this.pictureBox1.TabIndex = 10;
             this.pictureBox1.TabStop = false;
             // 
+            // uiLabel1
+            // 
+            this.uiLabel1.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.uiLabel1.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.uiLabel1.ForeColor = System.Drawing.Color.Blue;
+            this.uiLabel1.Location = new System.Drawing.Point(12, 421);
+            this.uiLabel1.Name = "uiLabel1";
+            this.uiLabel1.Size = new System.Drawing.Size(101, 26);
+            this.uiLabel1.TabIndex = 11;
+            this.uiLabel1.Text = "房间号";
+            // 
+            // roomPortTB
+            // 
+            this.roomPortTB.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.roomPortTB.Font = new System.Drawing.Font("宋体", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
+            this.roomPortTB.Location = new System.Drawing.Point(105, 421);
+            this.roomPortTB.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.roomPortTB.MinimumSize = new System.Drawing.Size(1, 16);
+            this.roomPortTB.Name = "roomPortTB";
+            this.roomPortTB.Padding = new System.Windows.Forms.Padding(5);
+            this.roomPortTB.ShowText = false;
+            this.roomPortTB.Size = new System.Drawing.Size(114, 26);
+            this.roomPortTB.TabIndex = 12;
+            this.roomPortTB.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
+            this.roomPortTB.Watermark = "";
+            // 
             // LoginForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackgroundImage = null;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(750, 450);
+            this.Controls.Add(this.roomPortTB);
+            this.Controls.Add(this.uiLabel1);
             this.Controls.Add(this.pictureBox1);
             this.IconImage = global::OnlineDrawing.Properties.Resources.background;
             this.Name = "LoginForm";
@@ -72,6 +102,8 @@
             this.Controls.SetChildIndex(this.lblTitle, 0);
             this.Controls.SetChildIndex(this.lblSubText, 0);
             this.Controls.SetChildIndex(this.uiPanel1, 0);
+            this.Controls.SetChildIndex(this.uiLabel1, 0);
+            this.Controls.SetChildIndex(this.roomPortTB, 0);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
 
@@ -80,5 +112,7 @@
         #endregion
 
         private System.Windows.Forms.PictureBox pictureBox1;
+        private Sunny.UI.UILabel uiLabel1;
+        private Sunny.UI.UITextBox roomPortTB;
     }
 }
